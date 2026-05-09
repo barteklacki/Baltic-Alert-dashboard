@@ -1,4 +1,4 @@
-const DATA_ENDPOINT_URL = "PASTE_YOUR_APPS_SCRIPT_WEBAPP_URL_HERE";
+const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx_g_LGO88B4v5EZZOX_wBt_9F-2_5sjW7G6fos5HVY1XmkkbmX_0aYushdLaGaSEPPtg/exec";
 const AUTO_REFRESH_MS = 30000;
 
 const state = {
