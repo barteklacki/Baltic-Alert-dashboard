@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard pomiarów wody</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Dashboard pomiarów wody</h1>
+        <p class="subtitle">
+          Dane: czas, temperatura, pH, TDS, przejrzystość, szerokość, długość.
+        </p>
+      </header>
+
+      <section class="panel controls">
+        <div class="control-row">
+          <span class="label">Szybki zakres:</span>
+          <div class="preset-buttons">
+            <button type="button" class="preset-btn active" data-range="1h">1h</button>
+            <button type="button" class="preset-btn" data-range="24h">24h</button>
+            <button type="button" class="preset-btn" data-range="7d">7d</button>
+            <button type="button" class="preset-btn" data-range="custom">Własny</button>
+          </div>
+        </div>
+
+        <div class="control-row custom-range" id="customRange">
+          <label>
+            Od:
+            <input type="datetime-local" id="fromDate" />
+          </label>
+          <label>
+            Do:
+            <input type="datetime-local" id="toDate" />
+          </label>
+          <button type="button" id="applyCustomRangeBtn">Zastosuj</button>
+        </div>
+
+        <div class="control-row">
+          <button type="button" id="refreshBtn">Odśwież teraz</button>
+          <span id="statusText" class="status">Ładowanie danych...</span>
+        </div>
+      </section>
+
+      <section class="charts-grid">
+        <article class="panel chart-panel">
+          <h2>Temperatura [°C]</h2>
+          <canvas id="temperatureChart"></canvas>
+        </article>
+        <article class="panel chart-panel">
+          <h2>pH</h2>
+          <canvas id="phChart"></canvas>
+        </article>
+        <article class="panel chart-panel">
+          <h2>TDS [ppm]</h2>
+          <canvas id="tdsChart"></canvas>
+        </article>
+        <article class="panel chart-panel">
+          <h2>Przejrzystość</h2>
+          <canvas id="clarityChart"></canvas>
+        </article>
+      </section>
+
+      <section class="panel table-panel">
+        <h2>Tabela pomiarów</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Czas</th>
+                <th>Temperatura [°C]</th>
+                <th>pH</th>
+                <th>TDS [ppm]</th>
+                <th>Przejrzystość</th>
+                <th>Szerokość</th>
+                <th>Długość</th>
+              </tr>
+            </thead>
+            <tbody id="dataRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
